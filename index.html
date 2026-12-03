@@ -1634,6 +1634,14 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function formatWishlistWithLinks(str) {
+            const escaped = escapeHTML(str);
+            const urlRegex = /(https?:\/\/[^\s<]+)/gi;
+            return escaped.replace(urlRegex, (url) => {
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-santa-maroon hover:text-santa-pine underline decoration-santa-gold underline-offset-2 font-bold break-all transition"><span>${url}</span><i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0 inline"></i></a>`;
+            });
+        }
+
         // ---------------------------------------------------------
         // 5. NAVIGATION & RENDERING
         // ---------------------------------------------------------
@@ -2587,10 +2595,11 @@
 
             document.getElementById('reveal-target-avatar').src = target.avatar;
             document.getElementById('reveal-target-name').textContent = target.name;
-            document.getElementById('reveal-wish-1').textContent = target.wishes[0];
-            document.getElementById('reveal-wish-2').textContent = target.wishes[1];
-            document.getElementById('reveal-wish-3').textContent = target.wishes[2];
+            document.getElementById('reveal-wish-1').innerHTML = formatWishlistWithLinks(target.wishes[0]);
+            document.getElementById('reveal-wish-2').innerHTML = formatWishlistWithLinks(target.wishes[1]);
+            document.getElementById('reveal-wish-3').innerHTML = formatWishlistWithLinks(target.wishes[2]);
             document.getElementById('reveal-terms-reminder').textContent = appState.termsAndConditions;
+            if (window.lucide) lucide.createIcons();
 
             setTimeout(() => {
                 document.getElementById('slot-machine-card').classList.add('hidden');
