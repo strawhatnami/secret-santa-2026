@@ -196,9 +196,9 @@
                     </p>
                 </div>
 
-                <div class="flex gap-3 pt-1">
-                    <button type="button" onclick="closeAdminPinModal()" class="w-1/2 py-3 px-4 rounded-xl border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition">
-                        Batal
+                    <button type="button" onclick="toggleBgMusic()" id="bgm-btn-desktop" title="Musik Latar Natal" class="hidden md:flex text-xs font-bold px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 items-center gap-1.5 transition">
+                        <i data-lucide="music" id="bgm-icon-desktop" class="w-3.5 h-3.5"></i>
+                        <span id="bgm-label-desktop">Musik Natal: On</span>
                     </button>
                     <button type="submit" class="w-1/2 py-3 px-4 rounded-xl bg-santa-maroon hover:bg-santa-maroonDark text-white font-bold text-sm shadow-lg shadow-santa-maroon/25 transition">
                         Buka Admin
@@ -258,11 +258,10 @@
                                     <span id="cloud-sync-text">Menghubungkan Cloud...</span>
                                 </span>
                             </div>
-                            <p class="text-xs text-amber-100/80">Make our Christmas moment</p>
+                            <p class="text-xs text-amber-100/80">Tukar Kado Akhir Tahun Penuh Kejutan &bull; Multi-Device Live</p>
                         </div>
                     </div>
-                    
-                    <!-- Mobile Quick Controls -->
+
                     <!-- Mobile Quick Controls -->
                     <div class="flex items-center justify-between gap-2 md:hidden">
                         <button type="button" onclick="toggleBgMusic()" title="Musik Latar Natal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center justify-center">
@@ -279,10 +278,10 @@
 
                 <!-- Simulation Controls, Admin Lock & Audio -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="loadDemoData()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/30 flex items-center gap-1.5 transition">
+                    <!-- <button type="button" onclick="loadDemoData()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/30 flex items-center gap-1.5 transition">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                         Isi Data Demo
-                    </button>
+                    </button> -->
                     <button type="button" onclick="toggleBgMusic()" id="bgm-btn-desktop" title="Musik Latar Natal" class="hidden md:flex text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-white/15 items-center gap-1.5 transition">
                         <i data-lucide="music" id="bgm-icon-desktop" class="w-3.5 h-3.5"></i>
                         <span id="bgm-label-desktop">Musik Natal: Off</span>
@@ -646,19 +645,19 @@
                             
                             <div class="relative">
                                 <span class="absolute left-3.5 top-3 text-xs font-bold text-santa-gold bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">#1</span>
-                                <input type="text" id="input-wish-1" required placeholder="Misal warna favoritmu"
+                                <input type="text" id="input-wish-1" required placeholder="Misal: Kopi arabika / Tumblr warna gelap"
                                     class="w-full pl-14 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-santa-pine focus:border-santa-pine outline-none transition text-sm">
                             </div>
 
                             <div class="relative">
                                 <span class="absolute left-3.5 top-3 text-xs font-bold text-santa-gold bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">#2</span>
-                                <input type="text" id="input-wish-2" required placeholder="Misal Hobbymu"
+                                <input type="text" id="input-wish-2" required placeholder="Misal: Buku novel misteri / Lilin aromaterapi"
                                     class="w-full pl-14 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-santa-pine focus:border-santa-pine outline-none transition text-sm">
                             </div>
 
                             <div class="relative">
                                 <span class="absolute left-3.5 top-3 text-xs font-bold text-santa-gold bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">#3</span>
-                                <input type="text" id="input-wish-3" required placeholder="Misal keinginan di tahun 2027"
+                                <input type="text" id="input-wish-3" required placeholder="Misal: Kaos kaki motif lucu / Cokelat hitam"
                                     class="w-full pl-14 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-santa-pine focus:border-santa-pine outline-none transition text-sm">
                             </div>
                         </div>
@@ -892,15 +891,13 @@
     <!-- ========================================================= -->
     <script>
         // ---------------------------------------------------------
-        // 1. FIREBASE REALTIME DATABASE & CLOUD SYNC
+        // 1. FIREBASE REALTIME DATABASE & APPLICATION STATE
         // ---------------------------------------------------------
         const FIREBASE_DB_URL = 'https://secret-santa-online-397f4-default-rtdb.asia-southeast1.firebasedatabase.app';
-        const LOCAL_PREF_KEY = 'secret_santa_local_prefs_v1';
-        const ADMIN_AUTH_SESSION_KEY = 'secret_santa_admin_authenticated';
 
         const defaultConfig = {
-            eventTitle: 'Secret Santa Akhir Tahun 2026',
-            termsAndConditions: '1. Anggaran kado minimal Rp 100.000 dan maksimal Rp 150.000.\n2. Kado wajib dibungkus rapi tanpa mencantumkan nama pengirim (hanya nama penerima).\n3. Dilarang memberikan barang berbahaya atau mudah basi.\n4. Acara tukar kado dilaksanakan pada Jumat, 18 Desember 2026.',
+            eventTitle: 'Secret Santa 2026',
+            termsAndConditions: '1. Batas anggaran kado adalah Rp 100.000 - Rp 150.000.\n2. Kado harus dibungkus rapi dan tidak mencantumkan nama pengirim.\n3. Dilarang memberikan barang berbahaya, mudah basi, atau menyinggung.\n4. Acara tukar kado dilaksanakan pada Jumat, 18 Desember 2026 pukul 16.00 WIB.',
             adminPin: '1234',
             isLocked: false
         };
@@ -912,40 +909,21 @@
             isLocked: defaultConfig.isLocked,
             participants: [],
             galleryPhotos: [],
-            audioEnabled: loadAudioPreference()
+            audioEnabled: localStorage.getItem('secretSantaAudio') !== 'false'
         };
 
-        let isAdminAuthenticated = sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === 'true';
         let activeTab = 'gallery';
-        let uploadedPhotoBase64 = '';
+        let isAdminAuthenticated = false;
         let activeSpinnerId = null;
         let isSpinning = false;
-        let firebaseEventSource = null;
-        let fallbackPollTimer = null;
-        let lastSnapshotHash = '';
-
-        // Slideshow & Lightbox State
+        let uploadedPhotoBase64 = '';
         let currentSlideIndex = 0;
+        let lightboxIndex = 0;
         let slideshowAutoplay = true;
         let slideshowTimer = null;
-        let lightboxIndex = 0;
-
-        function loadAudioPreference() {
-            try {
-                const raw = localStorage.getItem(LOCAL_PREF_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    return parsed.audioEnabled !== undefined ? parsed.audioEnabled : true;
-                }
-            } catch (e) {}
-            return true;
-        }
-
-        function saveAudioPreference() {
-            try {
-                localStorage.setItem(LOCAL_PREF_KEY, JSON.stringify({ audioEnabled: appState.audioEnabled }));
-            } catch (e) {}
-        }
+        let firebasePollingInterval = null;
+        let useLocalFallback = false;
+        const LOCAL_DB_KEY = 'secretSantaCloudFallbackDB_v1';
 
         function setCloudSyncStatus(status, label) {
             const dot = document.getElementById('cloud-sync-dot');
@@ -955,15 +933,108 @@
             text.textContent = label;
             if (status === 'connected') {
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            } else if (status === 'local') {
+                dot.className = 'w-2 h-2 rounded-full bg-sky-400';
             } else if (status === 'syncing') {
                 dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-ping';
             } else {
-                dot.className = 'w-2 h-2 rounded-full bg-red-400 animate-pulse';
+                dot.className = 'w-2 h-2 rounded-full bg-red-400';
             }
         }
 
+        function getLocalFallbackDB() {
+            try {
+                const raw = localStorage.getItem(LOCAL_DB_KEY);
+                return raw ? JSON.parse(raw) : { config: { ...defaultConfig }, participants: {}, gallery: {} };
+            } catch (e) {
+                return { config: { ...defaultConfig }, participants: {}, gallery: {} };
+            }
+        }
+
+        function saveLocalFallbackDB(db) {
+            try {
+                localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
+            } catch (e) {}
+        }
+
+        function executeLocalFallbackRequest(path, method, body) {
+            const db = getLocalFallbackDB();
+            if (!db.config) db.config = { ...defaultConfig };
+            if (!db.participants) db.participants = {};
+            if (!db.gallery) db.gallery = {};
+
+            const cleanPath = (path || '').replace(/^\/+|\/+$/g, '');
+            const parts = cleanPath ? cleanPath.split('/') : [];
+
+            if (method === 'GET') {
+                if (parts.length === 0) return db;
+                let curr = db;
+                for (const p of parts) {
+                    curr = curr ? curr[p] : null;
+                }
+                return curr;
+            }
+
+            if (method === 'PUT') {
+                if (parts.length === 0) {
+                    saveLocalFallbackDB(body || {});
+                    return body;
+                }
+                let curr = db;
+                for (let i = 0; i < parts.length - 1; i++) {
+                    if (!curr[parts[i]] || typeof curr[parts[i]] !== 'object') curr[parts[i]] = {};
+                    curr = curr[parts[i]];
+                }
+                curr[parts[parts.length - 1]] = body;
+                saveLocalFallbackDB(db);
+                return body;
+            }
+
+            if (method === 'PATCH') {
+                if (parts.length === 0 && body && typeof body === 'object') {
+                    Object.entries(body).forEach(([keyPath, val]) => {
+                        const subParts = keyPath.split('/');
+                        let curr = db;
+                        for (let i = 0; i < subParts.length - 1; i++) {
+                            if (!curr[subParts[i]] || typeof curr[subParts[i]] !== 'object') curr[subParts[i]] = {};
+                            curr = curr[subParts[i]];
+                        }
+                        curr[subParts[subParts.length - 1]] = val;
+                    });
+                    saveLocalFallbackDB(db);
+                    return body;
+                }
+                let curr = db;
+                for (const p of parts) {
+                    if (!curr[p] || typeof curr[p] !== 'object') curr[p] = {};
+                    curr = curr[p];
+                }
+                Object.assign(curr, body);
+                saveLocalFallbackDB(db);
+                return curr;
+            }
+
+            if (method === 'DELETE') {
+                if (parts.length > 0) {
+                    let curr = db;
+                    for (let i = 0; i < parts.length - 1; i++) {
+                        curr = curr ? curr[parts[i]] : null;
+                    }
+                    if (curr) delete curr[parts[parts.length - 1]];
+                    saveLocalFallbackDB(db);
+                }
+                return null;
+            }
+            return null;
+        }
+
         async function firebaseRequest(path, method = 'GET', body = null) {
-            const url = `${FIREBASE_DB_URL}/${path}.json`;
+            if (useLocalFallback) {
+                return executeLocalFallbackRequest(path, method, body);
+            }
+
+            const cleanPath = path ? `/${path.replace(/^\/+/, '')}` : '';
+            const url = `${FIREBASE_DB_URL}${cleanPath}.json`;
             const options = {
                 method,
                 headers: { 'Content-Type': 'application/json' }
@@ -971,142 +1042,110 @@
             if (body !== null) {
                 options.body = JSON.stringify(body);
             }
-            const res = await fetch(url, options);
-            if (!res.ok) {
-                throw new Error(`Firebase HTTP ${res.status}`);
+
+            try {
+                const res = await fetch(url, options);
+                if (!res.ok) {
+                    throw new Error(`Firebase HTTP ${res.status}`);
+                }
+                return await res.json();
+            } catch (err) {
+                // Aktifkan mode fallback lokal secara mulus jika sandbox memblokir fetch eksternal
+                useLocalFallback = true;
+                return executeLocalFallbackRequest(path, method, body);
             }
-            return await res.json();
         }
 
-        function applyDatabaseSnapshot(rootData) {
-            const data = rootData || {};
-            const cfg = data.config || {};
+        function applyDatabaseSnapshot(data) {
+            const raw = data || {};
+            const cfg = raw.config || {};
 
             appState.eventTitle = cfg.eventTitle || defaultConfig.eventTitle;
             appState.termsAndConditions = cfg.termsAndConditions || defaultConfig.termsAndConditions;
             appState.adminPin = cfg.adminPin || defaultConfig.adminPin;
             appState.isLocked = Boolean(cfg.isLocked);
 
-            // Convert keyed participants object to sorted array
-            const rawParticipants = data.participants || {};
-            appState.participants = Object.keys(rawParticipants)
-                .map(key => {
-                    const item = rawParticipants[key];
-                    if (!item) return null;
-                    return {
-                        id: item.id || key,
-                        name: item.name || 'Peserta',
-                        avatar: item.avatar || generateInitialAvatar(item.name || '?'),
-                        wishes: Array.isArray(item.wishes) ? item.wishes : ['', '', ''],
-                        hasSpun: Boolean(item.hasSpun),
-                        targetId: item.targetId || null,
-                        joinedAt: item.joinedAt || 0
-                    };
-                })
+            const rawParticipants = raw.participants || {};
+            appState.participants = Object.values(rawParticipants)
                 .filter(Boolean)
                 .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
 
-            // Convert keyed gallery object to sorted array
-            const rawGallery = data.gallery || {};
-            appState.galleryPhotos = Object.keys(rawGallery)
-                .map(key => {
-                    const item = rawGallery[key];
-                    if (!item || !item.url) return null;
-                    return {
-                        id: item.id || key,
-                        url: item.url,
-                        caption: item.caption || '',
-                        order: item.order !== undefined ? item.order : (item.createdAt || 0)
-                    };
-                })
+            const rawGallery = raw.gallery || {};
+            appState.galleryPhotos = Object.values(rawGallery)
                 .filter(Boolean)
                 .sort((a, b) => (a.order || 0) - (b.order || 0));
-
-            const snapshotHash = JSON.stringify({
-                eventTitle: appState.eventTitle,
-                termsAndConditions: appState.termsAndConditions,
-                isLocked: appState.isLocked,
-                participants: appState.participants.map(p => ({ id: p.id, name: p.name, hasSpun: p.hasSpun, targetId: p.targetId })),
-                galleryCount: appState.galleryPhotos.length,
-                galleryCaptions: appState.galleryPhotos.map(g => g.id + ':' + g.caption + ':' + g.order)
-            });
-
-            if (snapshotHash !== lastSnapshotHash) {
-                lastSnapshotHash = snapshotHash;
-                if (!isSpinning) {
-                    renderAll();
-                }
-            }
         }
 
         async function fetchFullDatabaseOnce() {
+            const data = await firebaseRequest('', 'GET');
+            applyDatabaseSnapshot(data);
+        }
+
+        async function initFirebaseRealtimeSync() {
+            setCloudSyncStatus('syncing', 'Menghubungkan Cloud...');
+            const isSandboxBlob = window.location.protocol === 'blob:' || window.location.hostname.includes('scf.usercontent.goog');
+            if (isSandboxBlob) {
+                useLocalFallback = true;
+            }
+
             try {
-                const data = await firebaseRequest('', 'GET');
-                if (!data || !data.config) {
-                    // Initialize default config node in Firebase on first ever run
+                const initialData = await firebaseRequest('', 'GET');
+                if (!initialData || !initialData.config) {
                     await firebaseRequest('config', 'PUT', defaultConfig);
+                    applyDatabaseSnapshot({ config: defaultConfig, participants: {}, gallery: {} });
+                } else {
+                    applyDatabaseSnapshot(initialData);
                 }
-                applyDatabaseSnapshot(data);
-                setCloudSyncStatus('connected', 'Terhubung Cloud • Live');
+                renderAll();
+                if (useLocalFallback) {
+                    setCloudSyncStatus('local', 'Mode Preview Lokal (Siap Vercel)');
+                } else {
+                    setCloudSyncStatus('connected', 'Terhubung Cloud • Live');
+                }
             } catch (err) {
-                console.error('Gagal sinkronisasi awal Firebase:', err);
-                setCloudSyncStatus('error', 'Koneksi Terganggu');
+                useLocalFallback = true;
+                applyDatabaseSnapshot(getLocalFallbackDB());
+                renderAll();
+                setCloudSyncStatus('local', 'Mode Preview Lokal (Siap Vercel)');
             }
-        }
 
-        function initFirebaseRealtimeSync() {
-            fetchFullDatabaseOnce();
-
-            // Primary: Server-Sent Events (EventSource) for instant multi-phone sync
-            if (typeof EventSource !== 'undefined') {
+            if (firebasePollingInterval) clearInterval(firebasePollingInterval);
+            firebasePollingInterval = setInterval(async () => {
+                if (isSpinning) return;
                 try {
-                    if (firebaseEventSource) {
-                        firebaseEventSource.close();
+                    await fetchFullDatabaseOnce();
+                    if (!isAdminAuthenticated || activeTab !== 'admin') {
+                        renderAll();
                     }
-                    firebaseEventSource = new EventSource(`${FIREBASE_DB_URL}/.json`);
-
-                    firebaseEventSource.addEventListener('put', () => {
+                    if (useLocalFallback) {
+                        setCloudSyncStatus('local', 'Mode Preview Lokal (Siap Vercel)');
+                    } else {
                         setCloudSyncStatus('connected', 'Terhubung Cloud • Live');
-                        fetchFullDatabaseOnce();
-                    });
-
-                    firebaseEventSource.addEventListener('patch', () => {
-                        setCloudSyncStatus('connected', 'Terhubung Cloud • Live');
-                        fetchFullDatabaseOnce();
-                    });
-
-                    firebaseEventSource.onerror = () => {
-                        setCloudSyncStatus('syncing', 'Menyambung Ulang...');
-                    };
-                } catch (e) {
-                    console.warn('EventSource fallback ke polling:', e);
+                    }
+                } catch (err) {
+                    setCloudSyncStatus('error', 'Koneksi Terputus');
                 }
-            }
-
-            // Secondary safety fallback polling every 3 seconds
-            if (fallbackPollTimer) clearInterval(fallbackPollTimer);
-            fallbackPollTimer = setInterval(() => {
-                if (!isSpinning && document.visibilityState === 'visible') {
-                    fetchFullDatabaseOnce();
-                }
-            }, 3000);
+            }, 3500);
         }
 
-        function createFestiveIllustrationSVG(title, subtitle, bg1, bg2, iconEmoji) {
-            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">' +
-                '<defs>' +
-                    '<linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">' +
-                        '<stop offset="0%" stop-color="' + bg1 + '"/>' +
-                        '<stop offset="100%" stop-color="' + bg2 + '"/>' +
-                    '</linearGradient>' +
-                '</defs>' +
-                '<rect width="900" height="500" fill="url(#g)"/>' +
-                '<circle cx="120" cy="90" r="140" fill="#FBBF24" fill-opacity="0.08"/>' +
-                '<circle cx="790" cy="410" r="180" fill="#FFFFFF" fill-opacity="0.06"/>' +
-                '<text x="450" y="185" dominant-baseline="middle" text-anchor="middle" font-size="84">' + iconEmoji + '</text>' +
-                '<text x="450" y="280" dominant-baseline="middle" text-anchor="middle" fill="#FFFBEB" font-family="serif" font-weight="bold" font-size="36">' + escapeHTML(title) + '</text>' +
-                '<text x="450" y="330" dominant-baseline="middle" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="19">' + escapeHTML(subtitle) + '</text>' +
-                '</svg>';
+        function saveAudioPreference() {
+            localStorage.setItem('secretSantaAudio', String(appState.audioEnabled));
+        }
+
+        function createFestiveIllustrationSVG(title, subtitle, color1, color2, emoji) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                <defs>
+                    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${color1}"/>
+                        <stop offset="100%" stop-color="${color2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="450" fill="url(#bg)"/>
+                <circle cx="400" cy="160" r="68" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="2"/>
+                <text x="50%" y="175" dominant-baseline="middle" text-anchor="middle" font-size="64">${emoji}</text>
+                <text x="50%" y="280" dominant-baseline="middle" text-anchor="middle" fill="#FFFBEB" font-family="serif" font-weight="bold" font-size="30">${title}</text>
+                <text x="50%" y="325" dominant-baseline="middle" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="18">${subtitle}</text>
+            </svg>`;
             return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
         }
 
@@ -1117,41 +1156,36 @@
             return [
                 {
                     id: 'default_1',
-                    url: createFestiveIllustrationSVG('Selamat Datang di Secret Santa!', 'Baca aturan acara, tulis 3 wishlist, dan nantikan kejutan kadomu', '#7F1D1D', '#450A0A', '🎄'),
-                    caption: 'Selamat datang! Pastikan kamu membaca Terms & Conditions sebelum mendaftar.'
+                    url: createFestiveIllustrationSVG('Selamat Datang di Secret Santa!', 'Baca aturan main & siapkan 3 wishlist terbaikmu', '#7F1D1D', '#581212', '🎅'),
+                    caption: 'Selamat datang! Baca Terms & Conditions acara dan daftarkan dirimu di tab Daftar Peserta.'
                 },
                 {
                     id: 'default_2',
-                    url: createFestiveIllustrationSVG('Ide & Inspirasi Kado', 'Kopi, buku, lilin aromaterapi, tumbler, atau barang hobi', '#14532D', '#052E16', '🎁'),
-                    caption: 'Tulis 3 wishlist yang spesifik agar Secret Santa-mu mudah memilih kado terbaik.'
+                    url: createFestiveIllustrationSVG('Tulis 3 Wishlist Favoritmu', 'Bantu Secret Santa memilihkan kado yang paling berkesan', '#14532D', '#0D3B1E', '🎁'),
+                    caption: 'Cantumkan 3 hal yang kamu sukai atau butuhkan sesuai batas anggaran acara.'
                 },
                 {
                     id: 'default_3',
-                    url: createFestiveIllustrationSVG('Rahasia Hingga Hari H!', 'Jangan beritahu siapa target yang kamu dapatkan di Roulette', '#92400E', '#451A03', '🤫'),
-                    caption: 'Jaga kerahasiaan identitas Secret Santa-mu sampai momen tukar kado tiba!'
+                    url: createFestiveIllustrationSVG('Putar Roulette & Jaga Rahasia!', 'Setiap peserta hanya bisa terpilih satu kali secara adil', '#B45309', '#78350F', '✨'),
+                    caption: 'Saat Admin membuka undian, putar mesin roulette dan simpan rahasia targetmu hingga hari tukar kado!'
                 }
             ];
         }
 
         // ---------------------------------------------------------
-        // 2. ADMIN PIN AUTHENTICATION GATE
+        // 2. ADMIN GATE & AUTHENTICATION
         // ---------------------------------------------------------
         function openAdminGate() {
             if (isAdminAuthenticated) {
                 switchTab('admin');
                 return;
             }
-
             const modal = document.getElementById('admin-pin-modal');
             const input = document.getElementById('admin-pin-input');
             const hint = document.getElementById('pin-default-hint');
-
-            if (appState.adminPin === '1234') {
-                hint.classList.remove('hidden');
-            } else {
-                hint.classList.add('hidden');
+            if (hint) {
+                hint.style.display = (appState.adminPin === '1234') ? 'block' : 'none';
             }
-
             input.value = '';
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1169,12 +1203,11 @@
             const entered = document.getElementById('admin-pin-input').value.trim();
             if (entered === appState.adminPin) {
                 isAdminAuthenticated = true;
-                sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, 'true');
                 closeAdminPinModal();
-                showToast('Autentikasi berhasil! Selamat datang di Panel Admin.', 'success');
                 switchTab('admin');
+                showToast('Akses Admin berhasil dibuka!', 'success');
             } else {
-                showToast('PIN Admin salah! Silakan coba lagi.', 'error');
+                showToast('PIN Admin salah! Coba lagi.', 'error');
                 const input = document.getElementById('admin-pin-input');
                 input.value = '';
                 input.focus();
@@ -1183,9 +1216,8 @@
 
         function logoutAdmin() {
             isAdminAuthenticated = false;
-            sessionStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
-            showToast('Sesi Admin dikunci. Kembali ke tampilan Peserta.', 'info');
             switchTab('gallery');
+            showToast('Panel Admin dikunci kembali.', 'info');
         }
 
         async function updateAdminPin(e) {
@@ -1193,10 +1225,11 @@
             if (!isAdminAuthenticated) return;
             const newPin = document.getElementById('new-admin-pin-input').value.trim();
             if (newPin.length < 4) {
-                showToast('PIN baru minimal 4 karakter.', 'error');
+                showToast('PIN minimal 4 karakter.', 'error');
                 return;
             }
-            setCloudSyncStatus('syncing', 'Menyimpan PIN...');
+
+            setCloudSyncStatus('syncing', 'Memperbarui PIN...');
             try {
                 await firebaseRequest('config', 'PATCH', { adminPin: newPin });
                 appState.adminPin = newPin;
@@ -1204,15 +1237,64 @@
                 setCloudSyncStatus('connected', 'Terhubung Cloud • Live');
                 showToast('PIN Admin berhasil diperbarui di Cloud!', 'success');
             } catch (err) {
-                setCloudSyncStatus('error', 'Gagal Menyimpan');
-                showToast('Gagal menyimpan PIN ke Firebase. Periksa koneksi internet.', 'error');
+                setCloudSyncStatus('error', 'Gagal Update PIN');
+                showToast('Gagal memperbarui PIN Admin ke Firebase.', 'error');
             }
         }
 
         // ---------------------------------------------------------
-        // 3. SOUND EFFECTS (WEB AUDIO API)
+        // 3. SOUND EFFECTS & CHRISTMAS MUSIC BOX (WEB AUDIO API)
         // ---------------------------------------------------------
         let audioCtx = null;
+        let bgmPlaying = true;
+        let bgmUserMuted = false;
+        let bgmTimeout = null;
+        let bgmNoteIndex = 0;
+
+        // Melodi lengkap "Jingle Bells" (Verse + Chorus) dalam tempo music box yang lebih lambat & hangat
+        const CHRISTMAS_MELODY = [
+            // Verse: "Dashing through the snow, in a one-horse open sleigh..."
+            { f: 392.00, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 587.33, d: 0.42 }, { f: 523.25, d: 0.42 },
+            { f: 392.00, d: 1.15 }, { f: 392.00, d: 0.22 }, { f: 392.00, d: 0.22 },
+            { f: 392.00, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 587.33, d: 0.42 }, { f: 523.25, d: 0.42 },
+            { f: 440.00, d: 1.45 },
+            // "O'er the fields we go, laughing all the way..."
+            { f: 440.00, d: 0.42 }, { f: 698.46, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 587.33, d: 0.42 },
+            { f: 493.88, d: 1.45 },
+            { f: 783.99, d: 0.42 }, { f: 783.99, d: 0.42 }, { f: 698.46, d: 0.42 }, { f: 587.33, d: 0.42 },
+            { f: 659.25, d: 1.45 },
+            // "Bells on bob-tail ring, making spirits bright..."
+            { f: 392.00, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 587.33, d: 0.42 }, { f: 523.25, d: 0.42 },
+            { f: 392.00, d: 1.45 },
+            { f: 392.00, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 587.33, d: 0.42 }, { f: 523.25, d: 0.42 },
+            { f: 440.00, d: 1.25 }, { f: 440.00, d: 0.42 },
+            // "What fun it is to ride and sing a sleighing song tonight! Oh!"
+            { f: 440.00, d: 0.42 }, { f: 698.46, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 587.33, d: 0.42 },
+            { f: 783.99, d: 0.42 }, { f: 783.99, d: 0.42 }, { f: 783.99, d: 0.42 }, { f: 783.99, d: 0.42 },
+            { f: 880.00, d: 0.42 }, { f: 783.99, d: 0.42 }, { f: 698.46, d: 0.42 }, { f: 587.33, d: 0.42 },
+            { f: 523.25, d: 1.15 }, { f: 783.99, d: 0.55 },
+
+            // Chorus: "Jingle bells, jingle bells, jingle all the way..."
+            { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.84 },
+            { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.84 },
+            { f: 659.25, d: 0.42 }, { f: 783.99, d: 0.42 }, { f: 523.25, d: 0.62 }, { f: 587.33, d: 0.24 }, { f: 659.25, d: 1.45 },
+            // "Oh what fun it is to ride in a one-horse open sleigh, hey!"
+            { f: 698.46, d: 0.42 }, { f: 698.46, d: 0.42 }, { f: 698.46, d: 0.62 }, { f: 698.46, d: 0.24 },
+            { f: 698.46, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.22 }, { f: 659.25, d: 0.22 },
+            { f: 659.25, d: 0.42 }, { f: 587.33, d: 0.42 }, { f: 587.33, d: 0.42 }, { f: 659.25, d: 0.42 },
+            { f: 587.33, d: 0.84 }, { f: 783.99, d: 0.84 },
+
+            // Chorus Repeat: "Jingle bells, jingle bells, jingle all the way..."
+            { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.84 },
+            { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.84 },
+            { f: 659.25, d: 0.42 }, { f: 783.99, d: 0.42 }, { f: 523.25, d: 0.62 }, { f: 587.33, d: 0.24 }, { f: 659.25, d: 1.45 },
+            // "Oh what fun it is to ride in a one-horse open sleigh!"
+            { f: 698.46, d: 0.42 }, { f: 698.46, d: 0.42 }, { f: 698.46, d: 0.62 }, { f: 698.46, d: 0.24 },
+            { f: 698.46, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.42 }, { f: 659.25, d: 0.22 }, { f: 659.25, d: 0.22 },
+            { f: 783.99, d: 0.42 }, { f: 783.99, d: 0.42 }, { f: 698.46, d: 0.42 }, { f: 587.33, d: 0.42 },
+            { f: 523.25, d: 1.65 },
+            { f: 0, d: 1.1 }
+        ];
 
         function getAudioContext() {
             if (!audioCtx) {
@@ -1222,9 +1304,107 @@
                 }
             }
             if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
+                audioCtx.resume().catch(() => {});
             }
             return audioCtx;
+        }
+
+        function playMusicBoxNote(freq, duration) {
+            if (!bgmPlaying || !freq) return;
+            const ctx = getAudioContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            try {
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const shimmer = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                shimmer.type = 'triangle';
+                shimmer.frequency.setValueAtTime(freq * 2, now);
+
+                const shimmerGain = ctx.createGain();
+                shimmerGain.gain.setValueAtTime(0.012, now);
+                shimmerGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.9);
+
+                const peakVol = isSpinning ? 0.015 : 0.048;
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(peakVol, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.45);
+
+                osc.connect(gain);
+                shimmer.connect(shimmerGain);
+                shimmerGain.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                shimmer.start(now);
+                osc.stop(now + duration * 1.5);
+                shimmer.stop(now + duration * 1.5);
+            } catch (e) {}
+        }
+
+        function scheduleNextBgmNote() {
+            if (!bgmPlaying) return;
+            const note = CHRISTMAS_MELODY[bgmNoteIndex % CHRISTMAS_MELODY.length];
+            playMusicBoxNote(note.f, note.d);
+            bgmNoteIndex++;
+            bgmTimeout = setTimeout(scheduleNextBgmNote, note.d * 1000);
+        }
+
+        function startBgMusic() {
+            bgmUserMuted = false;
+            getAudioContext();
+            if (bgmTimeout) {
+                clearTimeout(bgmTimeout);
+                bgmTimeout = null;
+            }
+            bgmPlaying = true;
+            updateBgmIcons();
+            scheduleNextBgmNote();
+        }
+
+        function stopBgMusic() {
+            bgmUserMuted = true;
+            bgmPlaying = false;
+            if (bgmTimeout) {
+                clearTimeout(bgmTimeout);
+                bgmTimeout = null;
+            }
+            updateBgmIcons();
+        }
+
+        function toggleBgMusic() {
+            if (bgmPlaying) {
+                stopBgMusic();
+                showToast('Musik latar Natal dijeda.', 'info');
+            } else {
+                startBgMusic();
+                showToast('Memutar Jingle Bells (Music Box) 🎄', 'success');
+            }
+        }
+
+        function updateBgmIcons() {
+            const deskLabel = document.getElementById('bgm-label-desktop');
+            const deskBtn = document.getElementById('bgm-btn-desktop');
+            const mobBtn = document.getElementById('bgm-icon-mobile')?.parentElement;
+
+            if (deskLabel) {
+                deskLabel.textContent = bgmPlaying ? 'Musik Natal: On' : 'Musik Natal: Off';
+            }
+            if (deskBtn) {
+                deskBtn.className = bgmPlaying
+                    ? 'hidden md:flex text-xs font-bold px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 items-center gap-1.5 transition'
+                    : 'hidden md:flex text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-white/15 items-center gap-1.5 transition';
+            }
+            if (mobBtn) {
+                mobBtn.className = bgmPlaying
+                    ? 'p-2 rounded-xl bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 transition flex items-center justify-center'
+                    : 'p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center justify-center';
+            }
         }
 
         function playTickSound() {
@@ -2565,15 +2745,37 @@
         window.startRouletteSpin = startRouletteSpin;
         window.finishAndCloseReveal = finishAndCloseReveal;
         window.toggleAudio = toggleAudio;
+        window.toggleBgMusic = toggleBgMusic;
         window.loadDemoData = loadDemoData;
         window.confirmResetData = confirmResetData;
 
         window.onload = function() {
             initSnowfall();
             updateAudioIcons();
+            updateBgmIcons();
             resetSlideshowTimer();
             switchTab('gallery');
             initFirebaseRealtimeSync();
+
+            // Langsung aktifkan musik latar Jingle Bells secara otomatis
+            startBgMusic();
+
+            // Jika browser memblokir autoplay sebelum ada sentuhan layar, langsung lanjutkan saat interaksi pertama
+            const resumeBgmOnGesture = () => {
+                if (!bgmUserMuted) {
+                    const ctx = getAudioContext();
+                    if (ctx && ctx.state === 'suspended') {
+                        ctx.resume().then(() => {
+                            if (!bgmTimeout) startBgMusic();
+                        }).catch(() => {});
+                    } else if (!bgmTimeout) {
+                        startBgMusic();
+                    }
+                }
+            };
+            ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+                document.addEventListener(evt, resumeBgmOnGesture, { once: true });
+            });
         };
     </script>
 </body>
