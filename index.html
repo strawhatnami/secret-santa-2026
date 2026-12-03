@@ -261,24 +261,32 @@
                             <p class="text-xs text-amber-100/80">Make our Christmas moment</p>
                         </div>
                     </div>
-
+                    
                     <!-- Mobile Quick Controls -->
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-santa-pine bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                                Waiting Room Live
-                            </span>
-                        </div>
-                        <span id="waiting-count-badge" class="text-sm font-bold text-gray-700">0 Bergabung</span>
+                    <!-- Mobile Quick Controls -->
+                    <div class="flex items-center justify-between gap-2 md:hidden">
+                        <button type="button" onclick="toggleBgMusic()" title="Musik Latar Natal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center justify-center">
+                            <i data-lucide="music" id="bgm-icon-mobile" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="toggleAudio()" title="Suara Efek Roulette" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center justify-center">
+                            <i data-lucide="volume-2" id="audio-icon-mobile" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="openAdminGate()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition flex items-center justify-center">
+                            <i data-lucide="lock" id="admin-lock-icon-mobile" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
 
                 <!-- Simulation Controls, Admin Lock & Audio -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <!-- <button type="button" onclick="loadDemoData()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/30 flex items-center gap-1.5 transition">
+                    <button type="button" onclick="loadDemoData()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/30 flex items-center gap-1.5 transition">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                         Isi Data Demo
-                    </button> -->
+                    </button>
+                    <button type="button" onclick="toggleBgMusic()" id="bgm-btn-desktop" title="Musik Latar Natal" class="hidden md:flex text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-white/15 items-center gap-1.5 transition">
+                        <i data-lucide="music" id="bgm-icon-desktop" class="w-3.5 h-3.5"></i>
+                        <span id="bgm-label-desktop">Musik Natal: Off</span>
+                    </button>
                     <button type="button" onclick="openAdminGate()" id="header-admin-btn" class="hidden md:flex text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-white/15 items-center gap-1.5 transition">
                         <i data-lucide="lock" id="admin-lock-icon-desktop" class="w-3.5 h-3.5"></i>
                         <span id="header-admin-btn-text">Admin Access</span>
