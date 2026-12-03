@@ -196,9 +196,9 @@
                     </p>
                 </div>
 
-                    <button type="button" onclick="toggleBgMusic()" id="bgm-btn-desktop" title="Musik Latar Natal" class="hidden md:flex text-xs font-bold px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 items-center gap-1.5 transition">
-                        <i data-lucide="music" id="bgm-icon-desktop" class="w-3.5 h-3.5"></i>
-                        <span id="bgm-label-desktop">Musik Natal: On</span>
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="closeAdminPinModal()" class="w-1/2 py-3 px-4 rounded-xl border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition">
+                        Batal
                     </button>
                     <button type="submit" class="w-1/2 py-3 px-4 rounded-xl bg-santa-maroon hover:bg-santa-maroonDark text-white font-bold text-sm shadow-lg shadow-santa-maroon/25 transition">
                         Buka Admin
@@ -258,7 +258,7 @@
                                     <span id="cloud-sync-text">Menghubungkan Cloud...</span>
                                 </span>
                             </div>
-                            <p class="text-xs text-amber-100/80">Tukar Kado Akhir Tahun Penuh Kejutan &bull; Multi-Device Live</p>
+                            <p class="text-xs text-amber-100/80">Together We Enjoy Christmas Night</p>
                         </div>
                     </div>
 
@@ -645,7 +645,7 @@
                             
                             <div class="relative">
                                 <span class="absolute left-3.5 top-3 text-xs font-bold text-santa-gold bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">#1</span>
-                                <input type="text" id="input-wish-1" required placeholder="Misal: Kopi arabika / Tumblr warna gelap"
+                                <input type="text" id="input-wish-1" required placeholder="Misal: Tumblr warna gelap"
                                     class="w-full pl-14 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-santa-pine focus:border-santa-pine outline-none transition text-sm">
                             </div>
 
@@ -897,7 +897,7 @@
 
         const defaultConfig = {
             eventTitle: 'Secret Santa 2026',
-            termsAndConditions: '1. Batas anggaran kado adalah Rp 100.000 - Rp 150.000.\n2. Kado harus dibungkus rapi dan tidak mencantumkan nama pengirim.\n3. Dilarang memberikan barang berbahaya, mudah basi, atau menyinggung.\n4. Acara tukar kado dilaksanakan pada Jumat, 18 Desember 2026 pukul 16.00 WIB.',
+            termsAndConditions: '1. Batas anggaran kado adalah Rp 30.000 - Rp 35.000.\n2. Kado harus dibungkus rapi dan tidak mencantumkan nama pengirim.\n3. Dilarang memberikan barang berbahaya, mudah basi, atau menyinggung.\n4. Acara tukar kado dilaksanakan pada Selasa, 15 Desember 2026 pukul 19.00 WIB.',
             adminPin: '1234',
             isLocked: false
         };
@@ -1132,7 +1132,64 @@
             localStorage.setItem('secretSantaAudio', String(appState.audioEnabled));
         }
 
-        function createFestiveIllustrationSVG(title, subtitle, color1, color2, emoji) {
+        function escapeXML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&apos;');
+        }
+
+        function getIllustrationIconSVG(iconType) {
+            if (iconType === 'santa') {
+                return `
+                    <g transform="translate(400, 155)">
+                        <path d="M-32 10 C-32 -22, 32 -22, 32 10 Z" fill="#DC2626"/>
+                        <path d="M-28 -6 C-15 -34, 24 -36, 38 -14 L26 2 Z" fill="#B91C1C"/>
+                        <circle cx="38" cy="-14" r="8" fill="#FFFFFF"/>
+                        <rect x="-36" y="4" width="72" height="12" rx="6" fill="#FFFFFF"/>
+                        <circle cx="0" cy="24" r="16" fill="#FDE68A"/>
+                        <path d="M-16 24 C-18 44, 18 44, 16 24 Z" fill="#FFFFFF"/>
+                    </g>`;
+            }
+            if (iconType === 'gift') {
+                return `
+                    <g transform="translate(400, 158)">
+                        <rect x="-32" y="-14" width="64" height="48" rx="6" fill="#FBBF24"/>
+                        <rect x="-36" y="-24" width="72" height="14" rx="4" fill="#F59E0B"/>
+                        <rect x="-6" y="-24" width="12" height="58" fill="#DC2626"/>
+                        <rect x="-32" y="-2" width="64" height="10" fill="#DC2626"/>
+                        <path d="M0 -24 C-18 -42, -32 -26, -6 -24 Z" fill="#DC2626"/>
+                        <path d="M0 -24 C18 -42, 32 -26, 6 -24 Z" fill="#DC2626"/>
+                    </g>`;
+            }
+            if (iconType === 'tree') {
+                return `
+                    <g transform="translate(400, 158)">
+                        <rect x="-7" y="22" width="14" height="16" rx="2" fill="#92400E"/>
+                        <polygon points="0,-36 -34,4 34,4" fill="#16A34A"/>
+                        <polygon points="0,-18 -42,24 42,24" fill="#15803D"/>
+                        <polygon points="0,-46 3,-38 11,-38 5,-33 7,-25 0,-30 -7,-25 -5,-33 -11,-38 -3,-38" fill="#FBBF24"/>
+                        <circle cx="-12" cy="8" r="4" fill="#EF4444"/>
+                        <circle cx="14" cy="14" r="4" fill="#FBBF24"/>
+                        <circle cx="4" cy="-6" r="3.5" fill="#FFFFFF"/>
+                    </g>`;
+            }
+            // sparkles default
+            return `
+                <g transform="translate(400, 158)" fill="#FBBF24">
+                    <path d="M0 -34 L8 -10 L32 -2 L8 6 L0 30 L-8 6 L-32 -2 L-8 -10 Z"/>
+                    <path d="M32 -32 L35 -23 L44 -20 L35 -17 L32 -8 L29 -17 L20 -20 L29 -23 Z" fill="#FDE68A"/>
+                    <path d="M-30 16 L-27 23 L-20 26 L-27 29 L-30 36 L-33 29 L-40 26 L-33 23 Z" fill="#FFFFFF"/>
+                </g>`;
+        }
+
+        function createFestiveIllustrationSVG(title, subtitle, color1, color2, iconType) {
+            const safeTitle = escapeXML(title);
+            const safeSubtitle = escapeXML(subtitle);
+            const iconMarkup = getIllustrationIconSVG(iconType);
+
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
                 <defs>
                     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1141,10 +1198,10 @@
                     </linearGradient>
                 </defs>
                 <rect width="800" height="450" fill="url(#bg)"/>
-                <circle cx="400" cy="160" r="68" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="2"/>
-                <text x="50%" y="175" dominant-baseline="middle" text-anchor="middle" font-size="64">${emoji}</text>
-                <text x="50%" y="280" dominant-baseline="middle" text-anchor="middle" fill="#FFFBEB" font-family="serif" font-weight="bold" font-size="30">${title}</text>
-                <text x="50%" y="325" dominant-baseline="middle" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="18">${subtitle}</text>
+                <circle cx="400" cy="160" r="68" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="2"/>
+                ${iconMarkup}
+                <text x="50%" y="278" dominant-baseline="middle" text-anchor="middle" fill="#FFFBEB" font-family="Georgia, serif" font-weight="bold" font-size="28">${safeTitle}</text>
+                <text x="50%" y="324" dominant-baseline="middle" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="18">${safeSubtitle}</text>
             </svg>`;
             return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
         }
@@ -1156,17 +1213,17 @@
             return [
                 {
                     id: 'default_1',
-                    url: createFestiveIllustrationSVG('Selamat Datang di Secret Santa!', 'Baca aturan main & siapkan 3 wishlist terbaikmu', '#7F1D1D', '#581212', '🎅'),
+                    url: createFestiveIllustrationSVG('Selamat Datang di Secret Santa!', 'Baca aturan main & siapkan 3 wishlist terbaikmu', '#7F1D1D', '#581212', 'santa'),
                     caption: 'Selamat datang! Baca Terms & Conditions acara dan daftarkan dirimu di tab Daftar Peserta.'
                 },
                 {
                     id: 'default_2',
-                    url: createFestiveIllustrationSVG('Tulis 3 Wishlist Favoritmu', 'Bantu Secret Santa memilihkan kado yang paling berkesan', '#14532D', '#0D3B1E', '🎁'),
+                    url: createFestiveIllustrationSVG('Tulis 3 Wishlist Favoritmu', 'Bantu Secret Santa memilihkan kado yang paling berkesan', '#14532D', '#0D3B1E', 'gift'),
                     caption: 'Cantumkan 3 hal yang kamu sukai atau butuhkan sesuai batas anggaran acara.'
                 },
                 {
                     id: 'default_3',
-                    url: createFestiveIllustrationSVG('Putar Roulette & Jaga Rahasia!', 'Setiap peserta hanya bisa terpilih satu kali secara adil', '#B45309', '#78350F', '✨'),
+                    url: createFestiveIllustrationSVG('Putar Roulette & Jaga Rahasia!', 'Setiap peserta hanya bisa terpilih satu kali secara adil', '#B45309', '#78350F', 'sparkles'),
                     caption: 'Saat Admin membuka undian, putar mesin roulette dan simpan rahasia targetmu hingga hari tukar kado!'
                 }
             ];
@@ -1304,7 +1361,11 @@
                 }
             }
             if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
+                audioCtx.resume().then(() => {
+                    if (bgmPlaying && !bgmUserMuted && !bgmTimeout) {
+                        scheduleNextBgmNote();
+                    }
+                }).catch(() => {});
             }
             return audioCtx;
         }
@@ -1349,6 +1410,12 @@
 
         function scheduleNextBgmNote() {
             if (!bgmPlaying) return;
+            const ctx = getAudioContext();
+            if (!ctx || ctx.state !== 'running') {
+                // Tunggu hingga AudioContext aktif (running) agar tidak melompati nada awal
+                bgmTimeout = null;
+                return;
+            }
             const note = CHRISTMAS_MELODY[bgmNoteIndex % CHRISTMAS_MELODY.length];
             playMusicBoxNote(note.f, note.d);
             bgmNoteIndex++;
@@ -1357,14 +1424,16 @@
 
         function startBgMusic() {
             bgmUserMuted = false;
-            getAudioContext();
+            bgmPlaying = true;
+            updateBgmIcons();
+            const ctx = getAudioContext();
             if (bgmTimeout) {
                 clearTimeout(bgmTimeout);
                 bgmTimeout = null;
             }
-            bgmPlaying = true;
-            updateBgmIcons();
-            scheduleNextBgmNote();
+            if (ctx && ctx.state === 'running') {
+                scheduleNextBgmNote();
+            }
         }
 
         function stopBgMusic() {
@@ -2590,19 +2659,19 @@
                     const galleryMap = {
                         demo_gal_1: {
                             id: 'demo_gal_1',
-                            url: createFestiveIllustrationSVG('Lokasi Tukar Kado: Ruang Lounge Lt. 3', 'Jumat, 18 Desember 2026 • Pukul 16.00 WIB', '#7F1D1D', '#581212', '🎄'),
+                            url: createFestiveIllustrationSVG('Lokasi Tukar Kado: Ruang Lounge Lt. 3', 'Jumat, 18 Desember 2026 - Pukul 16.00 WIB', '#7F1D1D', '#581212', 'tree'),
                             caption: 'Lokasi Acara: Ruang Lounge Lt. 3 — Jangan lupa bawa kado yang sudah dibungkus rapi!',
                             order: 1
                         },
                         demo_gal_2: {
                             id: 'demo_gal_2',
-                            url: createFestiveIllustrationSVG('Inspirasi Kado Rp 100rb - 150rb', 'Tumbler, Biji Kopi, Lilin Aromaterapi, atau Desk Mat', '#14532D', '#0D3B1E', '🎁'),
+                            url: createFestiveIllustrationSVG('Inspirasi Kado Rp 100rb - 150rb', 'Tumbler, Biji Kopi, Lilin Aromaterapi, atau Desk Mat', '#14532D', '#0D3B1E', 'gift'),
                             caption: 'Contoh inspirasi kado bermanfaat sesuai batas anggaran Rp 100.000 - Rp 150.000.',
                             order: 2
                         },
                         demo_gal_3: {
                             id: 'demo_gal_3',
-                            url: createFestiveIllustrationSVG('Dresscode: Sentuhan Merah / Hijau / Emas', 'Siapkan gaya terbaikmu untuk sesi foto bersama!', '#B45309', '#78350F', '✨'),
+                            url: createFestiveIllustrationSVG('Dresscode: Sentuhan Merah / Hijau / Emas', 'Siapkan gaya terbaikmu untuk sesi foto bersama!', '#B45309', '#78350F', 'sparkles'),
                             caption: 'Dresscode acara: Pakaian rapi dengan nuansa warna Merah, Hijau, atau Emas.',
                             order: 3
                         }
@@ -2760,21 +2829,26 @@
             // Langsung aktifkan musik latar Jingle Bells secara otomatis
             startBgMusic();
 
-            // Jika browser memblokir autoplay sebelum ada sentuhan layar, langsung lanjutkan saat interaksi pertama
+            // Begitu peserta menyentuh/klik bagian mana pun di layar pertama kali, langsung hidupkan AudioContext & putar lagu
             const resumeBgmOnGesture = () => {
                 if (!bgmUserMuted) {
                     const ctx = getAudioContext();
-                    if (ctx && ctx.state === 'suspended') {
+                    if (ctx) {
                         ctx.resume().then(() => {
-                            if (!bgmTimeout) startBgMusic();
+                            if (bgmPlaying && !bgmTimeout) {
+                                scheduleNextBgmNote();
+                            }
                         }).catch(() => {});
-                    } else if (!bgmTimeout) {
-                        startBgMusic();
                     }
                 }
+                if (audioCtx && audioCtx.state === 'running') {
+                    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+                        document.removeEventListener(evt, resumeBgmOnGesture, true);
+                    });
+                }
             };
-            ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
-                document.addEventListener(evt, resumeBgmOnGesture, { once: true });
+            ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+                document.addEventListener(evt, resumeBgmOnGesture, { capture: true });
             });
         };
     </script>
