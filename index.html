@@ -445,7 +445,7 @@
                             </span>
                         </div>
 
-                        <div id="admin-participants-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                        <div id="admin-participants-list" class="space-y-3 max-h-[32rem] overflow-y-auto pr-1">
                             <!-- Rendered via JS -->
                         </div>
                     </div>
@@ -1763,23 +1763,33 @@
             }
 
             listEl.innerHTML = appState.participants.map(p => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-santa-cream/70 border border-amber-900/10">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <img src="${p.avatar}" alt="${escapeHTML(p.name)}" class="w-10 h-10 rounded-full object-cover border border-santa-gold shrink-0">
-                        <div class="min-w-0">
+                <div class="p-3.5 rounded-2xl bg-santa-cream/70 border border-amber-900/10 space-y-2.5">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${p.avatar}" alt="${escapeHTML(p.name)}" class="w-10 h-10 rounded-full object-cover border border-santa-gold shrink-0">
                             <p class="font-bold text-sm text-gray-900 truncate">${escapeHTML(p.name)}</p>
-                            <p class="text-[11px] text-gray-500 truncate">Wishlist: ${escapeHTML(p.wishes.join(', '))}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${appState.isLocked 
+                                ? (p.hasSpun 
+                                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Sudah Spin</span>' 
+                                    : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Belum Spin</span>')
+                                : `<button type="button" onclick="deleteParticipant('${p.id}')" title="Hapus Peserta" class="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                   </button>`
+                            }
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        ${appState.isLocked 
-                            ? (p.hasSpun 
-                                ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Sudah Spin</span>' 
-                                : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Belum Spin</span>')
-                            : `<button type="button" onclick="deleteParticipant('${p.id}')" title="Hapus Peserta" class="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition">
-                                <i data-lucide="x" class="w-4 h-4"></i>
-                               </button>`
-                        }
+                    <div class="bg-white/90 rounded-xl p-2.5 border border-amber-900/10 space-y-1.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-santa-maroon block">3 Wishlist:</span>
+                        <ul class="space-y-1 text-xs text-gray-700">
+                            ${p.wishes.map((wish, idx) => `
+                                <li class="flex items-start gap-2">
+                                    <span class="w-4 h-4 rounded bg-amber-100 text-santa-maroon font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                    <span class="break-words min-w-0 flex-1">${formatWishlistWithLinks(wish)}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
                     </div>
                 </div>
             `).join('');
